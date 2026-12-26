@@ -4,6 +4,7 @@ import simplilearnCertificate from "@/assets/images/certificates/simplilearn.png
 import codsoftPdf from "@/assets/pdfs/CodSoft-Certificate.pdf";
 import simplilearnPdf from "@/assets/pdfs/Simplilearn-Certificate.pdf";
 
+import excellenceTechnologyCertificate from "@/assets/images/certificates/Excelence_technology.jpg";
 import type { Certification } from "../types/certification";
 
 export const certifications: Certification[] = [
@@ -53,5 +54,27 @@ export const certifications: Certification[] = [
     pdf: simplilearnPdf,
 
     verify: "https://simpli-web.app.link/e/YOUR_CERTIFICATE_LINK",
+  },
+
+  {
+    credentialId: "Extech/1308/2077",
+
+    title: "Machine Learning Training",
+
+    issuer: "Excellence Technology",
+
+    issueDate: "26 June 2026",
+
+    skills: [
+      "Python",
+      "Machine Learning",
+      "Data Analysis",
+      "Machine Learning Fundamentals",
+      "Data-Driven Problem Solving",
+    ],
+
+    image: excellenceTechnologyCertificate,
+
+    verify: "https://lnkd.in/p/ggbE4bFx",
   },
 ];

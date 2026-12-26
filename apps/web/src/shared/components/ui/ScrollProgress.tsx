@@ -1,21 +1,31 @@
-import { useEffect, useState } from "react";
+
+import { useEffect, useRef } from "react";
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let frameId: number | null = null;
+
     const updateProgress = () => {
-      const scrollTop = window.scrollY;
+      if (frameId !== null) return;
 
-      const scrollHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
 
-      const percentage =
-        scrollHeight > 0
-          ? (scrollTop / scrollHeight) * 100
-          : 0;
+        const scrollTop = window.scrollY;
+        const scrollHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
 
-      setProgress(percentage);
+        const percentage =
+          scrollHeight > 0
+            ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100))
+            : 0;
+
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${percentage / 100})`;
+        }
+      });
     };
 
     updateProgress();
@@ -29,21 +39,20 @@ export default function ScrollProgress() {
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
     };
   }, []);
 
   return (
     <div
-      className="
-        fixed
-        left-0
-        top-0
-        z-[9999]
-        h-1
-        bg-blue-500
-      "
+      ref={progressRef}
+      className="fixed left-0 top-0 z-[9999] h-1 w-full bg-blue-500"
       style={{
-        width: `${progress}%`,
+        transform: "scaleX(0)",
+        transformOrigin: "left center",
       }}
     />
   );

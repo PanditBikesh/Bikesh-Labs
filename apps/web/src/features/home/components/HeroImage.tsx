@@ -91,21 +91,25 @@ export default function HeroImage() {
       <div
         className="
           absolute
-          bottom-6
-          -left-4
+          bottom-5
+          left-2
+          z-10
+          w-[190px]
           rounded-2xl
           border
           border-[var(--border)]
           bg-[var(--surface)]/95
-          px-5
+          px-4
           py-4
           shadow-xl
           backdrop-blur-xl
           transition-all
           duration-300
           hover:-translate-y-1
-          sm:-left-6
-          sm:px-6
+          sm:bottom-6
+          sm:left-0
+          sm:w-[210px]
+          sm:px-5
         "
       >
         <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
@@ -113,11 +117,11 @@ export default function HeroImage() {
         </p>
 
         <h3 className="mt-1 text-lg font-bold text-[var(--text)]">
-          OMNIX 2.0
+          MERO DERA (मेरो डेरा)
         </h3>
 
-        <p className="mt-1 text-sm font-medium text-[var(--primary)]">
-          AI Voice Assistant
+        <p className="mt-2 text-sm font-medium leading-relaxed text-[var(--primary)]">
+          Property & PG Management Platform
         </p>
       </div>
 
