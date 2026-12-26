@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+
+import { lazy, Suspense, useEffect } from "react";
 import {
   Route,
   Routes,
@@ -25,6 +26,11 @@ const NotFoundPage = lazy(() => import("@/features/not-found/NotFoundPage"));
 export default function AppRouter() {
   const location = useLocation();
 
+  // Reset scroll position whenever the route changes.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
     <Suspense fallback={<LoadingScreen />}>
       <Routes
@@ -32,46 +38,16 @@ export default function AppRouter() {
         key={location.pathname}
       >
         <Route element={<MainLayout />}>
-          <Route
-            path="/"
-            element={<HomePage />}
-          />
-
-          <Route
-            path="/about"
-            element={<AboutPage />}
-          />
-
-          <Route
-            path="/skills"
-            element={<SkillsPage />}
-          />
-
-          <Route
-            path="/projects"
-            element={<ProjectsPage />}
-          />
-
-          <Route
-            path="/projects/:slug"
-            element={<ProjectDetailsPage />}
-          />
-
-          <Route
-            path="/resume"
-            element={<ResumePage />}
-          />
-
-          <Route
-            path="/contact"
-            element={<ContactPage />}
-          />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailsPage />} />
+          <Route path="/resume" element={<ResumePage />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Route>
 
-        <Route
-          path="*"
-          element={<NotFoundPage />}
-        />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
   );

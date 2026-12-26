@@ -25,11 +25,8 @@ export default function HomeCertificationsPreview() {
       className="py-24"
     >
       <Container>
-
         <FadeIn>
-
           {/* Header */}
-
           <div
             className="
               mb-12
@@ -41,9 +38,7 @@ export default function HomeCertificationsPreview() {
               md:justify-between
             "
           >
-
             <div>
-
               <div
                 className="
                   mb-4
@@ -93,11 +88,9 @@ export default function HomeCertificationsPreview() {
                 Certifications and learning milestones that support my
                 continuous growth in technology and software development.
               </p>
-
             </div>
 
             <Link to="/resume">
-
               <Button
                 variant="outline"
                 size="lg"
@@ -105,13 +98,10 @@ export default function HomeCertificationsPreview() {
                 View All Certifications
                 <ArrowRight className="h-5 w-5" />
               </Button>
-
             </Link>
-
           </div>
 
           {/* Certification Cards */}
-
           <div
             className="
               grid
@@ -120,156 +110,163 @@ export default function HomeCertificationsPreview() {
               lg:grid-cols-3
             "
           >
+            {featuredCertifications.map((certification) => {
+              const certificateUrl =
+                certification.pdf || certification.image;
 
-            {featuredCertifications.map((certification) => (
-
-              <Card
-                key={`${certification.title}-${certification.issuer}`}
-                className="
-                  group
-                  overflow-hidden
-                  transition-all
-                  duration-300
-                  hover:-translate-y-2
-                  hover:border-[var(--primary)]
-                  hover:shadow-xl
-                "
-              >
-
-                {/* Certificate Preview */}
-
-                <div
+              return (
+                <Card
+                  key={`${certification.title}-${certification.issuer}`}
                   className="
-                    relative
-                    aspect-video
+                    group
                     overflow-hidden
-                    bg-[var(--background)]
+                    transition-all
+                    duration-300
+                    hover:-translate-y-2
+                    hover:border-[var(--primary)]
+                    hover:shadow-xl
                   "
                 >
-
-                  <img
-                    src={certification.image}
-                    alt={`${certification.title} certificate issued by ${certification.issuer}`}
-                    loading="lazy"
-                    className="
-                      h-full
-                      w-full
-                      object-cover
-                      transition-transform
-                      duration-500
-                      group-hover:scale-105
-                    "
-                  />
-
+                  {/* Certificate Preview */}
                   <div
                     className="
-                      absolute
-                      inset-0
-                      bg-gradient-to-t
-                      from-black/50
-                      via-transparent
-                      to-transparent
-                      opacity-0
-                      transition-opacity
-                      duration-300
-                      group-hover:opacity-100
+                      relative
+                      aspect-video
+                      overflow-hidden
+                      bg-[var(--background)]
                     "
-                  />
-
-                </div>
-
-                {/* Content */}
-
-                <div className="p-6">
-
-                  <div className="flex items-start justify-between gap-4">
-
-                    <div>
-
-                      <h3
-                        className="
-                          text-xl
-                          font-bold
-                          leading-snug
-                          text-[var(--text)]
-                          transition-colors
-                          duration-300
-                          group-hover:text-[var(--primary)]
-                        "
-                      >
-                        {certification.title}
-                      </h3>
-
-                      <p
-                        className="
-                          mt-3
-                          font-medium
-                          text-[var(--primary)]
-                        "
-                      >
-                        {certification.issuer}
-                      </p>
-
-                    </div>
-
-                    <Award
+                  >
+                    <img
+                      src={certification.image}
+                      alt={`${certification.title} certificate issued by ${certification.issuer}`}
+                      loading="lazy"
                       className="
-                        h-6
-                        w-6
-                        shrink-0
-                        text-[var(--primary)]
+                        h-full
+                        w-full
+                        object-cover
+                        transition-transform
+                        duration-500
+                        group-hover:scale-105
                       "
                     />
 
+                    <div
+                      className="
+                        absolute
+                        inset-0
+                        bg-gradient-to-t
+                        from-black/50
+                        via-transparent
+                        to-transparent
+                        opacity-0
+                        transition-opacity
+                        duration-300
+                        group-hover:opacity-100
+                      "
+                    />
                   </div>
 
-                  <p
-                    className="
-                      mt-3
-                      text-sm
-                      text-[var(--muted)]
-                    "
-                  >
-                    Issued: {certification.issueDate}
-                  </p>
+                  {/* Content */}
+                  <div className="p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3
+                          className="
+                            text-xl
+                            font-bold
+                            leading-snug
+                            text-[var(--text)]
+                            transition-colors
+                            duration-300
+                            group-hover:text-[var(--primary)]
+                          "
+                        >
+                          {certification.title}
+                        </h3>
 
-                  <div className="mt-5 flex items-center gap-4">
+                        <p
+                          className="
+                            mt-3
+                            font-medium
+                            text-[var(--primary)]
+                          "
+                        >
+                          {certification.issuer}
+                        </p>
+                      </div>
 
-                    {certification.pdf && (
-
-                      <a
-                        href={certification.pdf}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Award
                         className="
-                          inline-flex
-                          items-center
-                          gap-2
-                          text-sm
-                          font-semibold
+                          h-6
+                          w-6
+                          shrink-0
                           text-[var(--primary)]
-                          transition-opacity
-                          hover:opacity-80
                         "
-                      >
-                        View Certificate
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
+                      />
+                    </div>
 
-                    )}
+                    <p
+                      className="
+                        mt-3
+                        text-sm
+                        text-[var(--muted)]
+                      "
+                    >
+                      Issued: {certification.issueDate}
+                    </p>
 
+                    {/* Certificate Actions */}
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                      {certificateUrl && (
+                        <a
+                          href={certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${certification.title} certificate`}
+                          className="
+                            inline-flex
+                            items-center
+                            gap-2
+                            text-sm
+                            font-semibold
+                            text-[var(--primary)]
+                            transition-opacity
+                            hover:opacity-80
+                          "
+                        >
+                          View Certificate
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+
+                      {certification.verify && (
+                        <a
+                          href={certification.verify}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Verify ${certification.title} certificate`}
+                          className="
+                            inline-flex
+                            items-center
+                            gap-2
+                            text-sm
+                            font-semibold
+                            text-[var(--primary)]
+                            transition-opacity
+                            hover:opacity-80
+                          "
+                        >
+                          Verify
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-
-                </div>
-
-              </Card>
-
-            ))}
-
+                </Card>
+              );
+            })}
           </div>
-
         </FadeIn>
-
       </Container>
     </Section>
   );
